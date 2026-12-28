@@ -30,7 +30,7 @@ run() {
 run start 20
 run browser 25 -openPage http://127.0.0.1:8123/index.html
 run videos 12 -openPage http://127.0.0.1:8123/index.html -showVideos YES
-run player 40 -playURL http://127.0.0.1:8123/movie.mkv
+run player 40 -playURL http://127.0.0.1:8123/movie.mkv -keepControls YES
 xcrun simctl terminate "$DEVICE" $ID || true
 
 grep -q "found MKV (link)" "$OUT/browser.log" || { echo "The browser did not find the linked MKV"; exit 1; }

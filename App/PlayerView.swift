@@ -52,7 +52,7 @@ struct PlayerView: View {
     }
 
     /// While casting the phone is the remote, so its buttons stay.
-    private var controlsVisible: Bool { showsControls || player.isCasting || player.failure != nil }
+    private var controlsVisible: Bool { showsControls || player.isCasting || player.failure != nil || engine.playbackPhase == .ended }
 
     private var isWaiting: Bool {
         switch engine.playbackPhase {
@@ -106,7 +106,7 @@ struct PlayerView: View {
                 }
                 HStack(spacing: 44) {
                     Button { skip(-10) } label: { Image(systemName: "gobackward.10").font(.title) }.accessibilityLabel("Back 10 seconds")
-                    Button { engine.togglePlayPause(); scheduleHide() } label: {
+                    Button { player.togglePlay(); scheduleHide() } label: {
                         Image(systemName: isPaused ? "play.fill" : "pause.fill").font(.system(size: 44)).frame(width: 60, height: 60)
                     }.accessibilityLabel(isPaused ? "Play" : "Pause")
                     Button { skip(10) } label: { Image(systemName: "goforward.10").font(.title) }.accessibilityLabel("Forward 10 seconds")
@@ -182,7 +182,7 @@ struct PlayerView: View {
         hideTask?.cancel()
         hideTask = Task {
             try? await Task.sleep(for: .seconds(5))
-            guard !Task.isCancelled, engine.playbackPhase == .playing else { return }
+            guard !Task.isCancelled, engine.playbackPhase == .playing, !UserDefaults.standard.bool(forKey: "keepControls") else { return }
             withAnimation { showsControls = false }
         }
     }

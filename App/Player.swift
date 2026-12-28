@@ -88,6 +88,11 @@ final class Player: ObservableObject {
 
     func retry() { load(at: lastTime) }
 
+    /// A video that has ended has to be opened again to replay.
+    func togglePlay() {
+        if engine.state == .ended { load(at: nil) } else { engine.togglePlayPause() }
+    }
+
     func setSimplerStream(_ on: Bool) {
         prefersSimplerStream = on
         guard usesSimplerStream != on else { return }

@@ -83,6 +83,12 @@ private struct TabPage: View {
             .background(Color(.systemBackground))
     }
 
+    /// The site's name stands in the empty field, in the normal text colour so it does not look like a hint.
+    private var addressPrompt: Text {
+        guard let host = tab.url?.host(), !editsAddress else { return Text("Search or enter website") }
+        return Text(host).foregroundStyle(Color.primary)
+    }
+
     private var startPage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -125,7 +131,7 @@ private struct TabPage: View {
             HStack(spacing: 10) {
                 HStack {
                     if !editsAddress, tab.url?.scheme == "https" { Image(systemName: "lock.fill").font(.caption).foregroundStyle(.secondary) }
-                    TextField(tab.url?.host() ?? "Search or enter website", text: $address)
+                    TextField("Address", text: $address, prompt: addressPrompt)
                         .keyboardType(.webSearch)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
