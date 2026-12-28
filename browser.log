@@ -1,0 +1,5 @@
+    0.00 [FFmpeg] libavcodec 63.24.100, libavformat 63.16.100, libavutil 61.19.100, libswresample 7.6.100
+    0.00 [AirPlay] host reports the receiver shows video: a FEL source or interlaced H.264 takes the native route
+    2.65 [browser] found MKV (player)
+    2.69 [browser] found MKV (link)
+io.github.afraaz1.mkvcast: 30614
