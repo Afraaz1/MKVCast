@@ -1,0 +1,38 @@
+name: Publish the simulator screenshots
+
+# Puts the screenshots and logs of a run's simulator test on the "screenshots" branch.
+on:
+  workflow_call:
+    inputs:
+      run: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      run: { type: string, required: true, description: "Number of the build run" }
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: smoke
+          path: smoke
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - name: Push the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          cd smoke
+          ls -l
+          git init -q -b screenshots
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Simulator run $RUN"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" screenshots

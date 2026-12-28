@@ -70,6 +70,10 @@ private struct TabPage: View {
             bar
         }
         .background(Color(.systemBackground))
+        .onChange(of: tab.videos.count) { _, count in
+            // For the build's screenshots
+            if count > 0, sheet == nil, UserDefaults.standard.bool(forKey: "showVideos") { sheet = .videos }
+        }
         .onChange(of: editsAddress) { _, editing in address = editing ? (tab.url?.absoluteString ?? "") : "" }
     }
 

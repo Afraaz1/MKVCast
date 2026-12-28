@@ -13,9 +13,9 @@ permissions:
 
 jobs:
   ipa:
-    name: Build IPA
-    runs-on: macos-15
-    timeout-minutes: 60
+    name: Build the IPA and test it
+    runs-on: macos-26
+    timeout-minutes: 75
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -83,32 +83,7 @@ jobs:
           path: build/MKVCast-${{ steps.version.outputs.version }}.ipa
           if-no-files-found: error
 
-  smoke:
-    name: Play an MKV in the simulator
-    runs-on: macos-26
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - name: Use the newest Xcode 26
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-          xcodebuild -version
-
-      - name: Generate the Xcode project
-        run: |
-          brew install xcodegen
-          xcodegen generate
-      - name: Cache Swift packages
-        uses: actions/cache@v4
-        with:
-          path: build/packages
-          key: packages-${{ hashFiles('project.yml') }}
-      - name: Get the Swift packages
-        run: |
-          xcodebuild -resolvePackageDependencies -project MKVCast.xcodeproj -scheme MKVCast \
-            -clonedSourcePackagesDirPath build/packages
-          python3 scripts/patch_engine.py build/packages/checkouts/AetherEngine
-
+      # Same job as the IPA, so a build waits for one Mac and not for two
       - name: Build for the simulator
         run: |
           set -o pipefail
@@ -118,17 +93,31 @@ jobs:
             -derivedDataPath build/sim -clonedSourcePackagesDirPath build/packages \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES \
             | tee build/sim.log | grep -E "error:|BUILD|fatal" || { tail -80 build/sim.log; exit 1; }
-      - name: Run
+
+      - name: Play an MKV in the simulator
         run: smoke/run.sh build/sim/Build/Products/Debug-iphonesimulator/MKVCast.app build/smoke
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: smoke
           path: build/smoke
+          if-no-files-found: ignore
+
+  screenshots:
+    name: Screenshots
+    needs: ipa
+    if: always() && needs.ipa.result != 'cancelled' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/screenshots.yml
+    with:
+      run: ${{ github.run_id }}
 
   release:
     name: Release
-    needs: [ipa, smoke]
+    needs: ipa
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency: release
