@@ -30,7 +30,7 @@ Copy-protected streams such as Netflix do not work.
 
 ## Build
 
-Every push to `main` runs `.github/workflows/build.yml` on GitHub's Mac runners. It builds the IPA, plays an MKV in the iOS Simulator, publishes a release, and updates the Feather source on the `gh-pages` branch (`source.yml`). No Mac is needed.
+Every push to `main` runs `.github/workflows/build.yml` on GitHub's Mac runners. It builds the IPA, publishes a release (`release.yml`), and updates the Feather source on the `gh-pages` branch (`source.yml`). To also play an MKV in the iOS Simulator and take screenshots, start the workflow by hand with **simulator** ticked. No Mac is needed.
 
 To build on a Mac: `brew install xcodegen && xcodegen generate`, then open `MKVCast.xcodeproj` in Xcode 27.
 

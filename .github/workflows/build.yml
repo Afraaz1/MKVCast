@@ -7,13 +7,18 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      simulator:
+        type: boolean
+        default: false
+        description: Also play an MKV in the simulator and take screenshots (much slower)
 
 permissions:
   contents: read
 
 jobs:
   ipa:
-    name: Build the IPA and test it
+    name: Build the IPA
     runs-on: macos-26
     timeout-minutes: 75
     outputs:
@@ -83,8 +88,9 @@ jobs:
           path: build/MKVCast-${{ steps.version.outputs.version }}.ipa
           if-no-files-found: error
 
-      # Same job as the IPA, so a build waits for one Mac and not for two
+      # Only when asked for. Same job as the IPA, so a build waits for one Mac and not for two.
       - name: Build for the simulator
+        if: inputs.simulator
         run: |
           set -o pipefail
           xcodebuild build \
@@ -95,10 +101,11 @@ jobs:
             | tee build/sim.log | grep -E "error:|BUILD|fatal" || { tail -80 build/sim.log; exit 1; }
 
       - name: Play an MKV in the simulator
+        if: inputs.simulator
         run: smoke/run.sh build/sim/Build/Products/Debug-iphonesimulator/MKVCast.app build/smoke
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && inputs.simulator
         with:
           name: smoke
           path: build/smoke
@@ -107,7 +114,7 @@ jobs:
   screenshots:
     name: Screenshots
     needs: ipa
-    if: always() && needs.ipa.outputs.version != '' && github.event_name != 'pull_request'
+    if: always() && inputs.simulator && needs.ipa.outputs.version != ''
     permissions:
       contents: write
       actions: read
