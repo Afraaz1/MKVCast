@@ -1,21 +1,13 @@
-"""Rewrites one expression in AetherEngine 7.87.0 that Xcode 26 gives up on type-checking.
+"""Leaves AetherEngine's benchmark out of the build, because Xcode 26 cannot compile it.
 
 usage: patch_engine.py path/to/checkouts/AetherEngine
-It is in the engine's benchmark code and does the same as before. Xcode 27 compiles it either way.
+Only the engine's own Mac command-line tool uses that file. MKVCast never does.
 """
 import os, sys
 
 path = os.path.join(sys.argv[1], "Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift")
-old = """            [UInt8(nal.count >> 24 & 0xFF), UInt8(nal.count >> 16 & 0xFF), UInt8(nal.count >> 8 & 0xFF),
-             UInt8(nal.count & 0xFF)] + nal
-"""
-new = """            withUnsafeBytes(of: UInt32(nal.count).bigEndian) { [UInt8]($0) } + nal
-"""
-source = open(path).read()
-if new not in source:
-    assert source.count(old) == 1, "AetherEngine changed; check whether this patch is still needed"
-    source = source.replace(old, new).replace("return nals.flatMap { nal in", "return nals.flatMap { (nal: [UInt8]) -> [UInt8] in")
-    os.chmod(path, 0o644)
-    with open(path, "w") as file:
-        file.write(source)
-print("Patched", path)
+assert os.path.exists(path), "AetherEngine changed; check whether this patch is still needed"
+os.chmod(path, 0o644)
+with open(path, "w") as file:
+    file.write("// Left out of this build by MKVCast's scripts/patch_engine.py\n")
+print("Emptied", path)
