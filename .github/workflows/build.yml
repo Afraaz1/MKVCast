@@ -107,7 +107,7 @@ jobs:
   screenshots:
     name: Screenshots
     needs: ipa
-    if: always() && needs.ipa.result != 'cancelled' && github.event_name != 'pull_request'
+    if: always() && needs.ipa.outputs.version != '' && github.event_name != 'pull_request'
     permissions:
       contents: write
       actions: read
