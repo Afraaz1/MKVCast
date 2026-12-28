@@ -14,7 +14,7 @@ permissions:
 jobs:
   ipa:
     name: Build IPA
-    runs-on: macos-26  # the Xcode 27 machines often have no room
+    runs-on: macos-15
     timeout-minutes: 60
     outputs:
       version: ${{ steps.version.outputs.version }}
