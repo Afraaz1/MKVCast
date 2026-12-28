@@ -14,12 +14,17 @@ permissions:
 jobs:
   ipa:
     name: Build IPA
-    runs-on: xcode-27  # AetherEngine needs Xcode 27; macos-latest is still on 26
+    runs-on: macos-26
     timeout-minutes: 60
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode 26
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
 
       # Feather compares versions as text, so the last number starts at 100 to keep its length.
       - name: Number this build
@@ -74,10 +79,15 @@ jobs:
 
   smoke:
     name: Play an MKV in the simulator
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Use the newest Xcode 26
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
