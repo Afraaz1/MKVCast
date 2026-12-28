@@ -119,31 +119,9 @@ jobs:
     name: Release
     needs: ipa
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    concurrency: release
     permissions:
       contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ needs.ipa.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v8
-        with:
-          name: ipa
-          path: build
-
-      - name: Create the release
-        run: |
-          test -s "build/MKVCast-$VERSION.ipa"
-          unzip -l "build/MKVCast-$VERSION.ipa" | grep -q "Payload/MKVCast.app/MKVCast"
-          git log -1 --format=%B | grep -vE '^(Co-Authored-By|Claude-Session):' > build/notes.md
-          gh release create "v$VERSION" "build/MKVCast-$VERSION.ipa" \
-            --target "$GITHUB_SHA" --title "MKVCast $VERSION" --notes-file build/notes.md
-
-  source:
-    name: Feather source
-    needs: release
-    permissions:
-      contents: write
-    uses: ./.github/workflows/source.yml
+      actions: read
+    uses: ./.github/workflows/release.yml
+    with:
+      run: ${{ github.run_id }}

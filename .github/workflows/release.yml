@@ -1,0 +1,56 @@
+name: Release a finished build
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the "Build and release" run whose IPA to release
+        required: true
+  workflow_call:
+    inputs:
+      run:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    name: Create the release
+    runs-on: ubuntu-latest
+    concurrency: release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: ipa
+          path: build
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Create the release
+        run: |
+          IPA=$(ls build/MKVCast-*.ipa)
+          VERSION=$(basename "$IPA" .ipa); VERSION=${VERSION#MKVCast-}
+          unzip -l "$IPA" | grep "Payload/MKVCast.app/MKVCast" > /dev/null
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha)
+          git log -1 --format=%B "$SHA" | grep -vE '^(Co-Authored-By|Claude-Session):' > build/notes.md
+          echo "Built from $SHA" >> build/notes.md
+          release() { gh release create "v$VERSION" "$IPA" --target "$1" --title "MKVCast $VERSION" --notes-file build/notes.md; }
+          # GitHub does not let a workflow tag a commit whose workflow files differ from main's,
+          # which happens when main moves on during a build.
+          release "$SHA" || release main
+
+  source:
+    name: Feather source
+    needs: publish
+    permissions:
+      contents: write
+    uses: ./.github/workflows/source.yml
