@@ -30,7 +30,7 @@ struct PlayerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             AetherPlayerSurface(engine: engine).ignoresSafeArea()
-            if player.isCasting {
+            if isCasting {
                 castingNote
             } else {
                 SubtitleOverlay(engine: engine, clock: engine.clock).ignoresSafeArea()
@@ -51,8 +51,13 @@ struct PlayerView: View {
         .onAppear { scheduleHide() }
     }
 
+    /// The build's screenshots show the casting screen without a TV.
+    private var isCasting: Bool { player.isCasting || UserDefaults.standard.bool(forKey: "previewCasting") }
+
+    private var info: StreamInfo { StreamInfo(engine: engine, item: player.item, source: player.source, usesSimplerStream: player.usesSimplerStream) }
+
     /// While casting the phone is the remote, so its buttons stay.
-    private var controlsVisible: Bool { showsControls || player.isCasting || player.failure != nil || engine.playbackPhase == .ended }
+    private var controlsVisible: Bool { showsControls || isCasting || player.failure != nil || engine.playbackPhase == .ended }
 
     private var isWaiting: Bool {
         switch engine.playbackPhase {
@@ -67,9 +72,12 @@ struct PlayerView: View {
             Text("Playing on your TV").font(.headline)
             Text("Keep MKVCast running. The video goes through your phone.")
                 .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            StreamInfoTable(info: info).padding(.top, 6)
         }
-        .padding(.horizontal, 40)
-        .padding(.bottom, 130)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 110)
+        // On its side the phone has little room between the title and the buttons.
+        .minimumScaleFactor(0.7)
     }
 
     private func failureNote(_ message: String) -> some View {
@@ -93,7 +101,10 @@ struct PlayerView: View {
             HStack(spacing: 18) {
                 Button { player.close() } label: { Image(systemName: "xmark").frame(width: 44, height: 44) }
                     .accessibilityLabel("Close")
-                Text(player.item?.title ?? "").font(.subheadline.weight(.semibold)).lineLimit(2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(player.item?.title ?? "").font(.subheadline.weight(.semibold)).lineLimit(2)
+                    Text(info.original).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
                 Spacer(minLength: 0)
                 AirPlayButton().frame(width: 44, height: 44).accessibilityLabel("AirPlay")
                 optionsMenu

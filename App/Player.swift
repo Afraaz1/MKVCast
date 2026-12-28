@@ -12,6 +12,8 @@ final class Player: ObservableObject {
 
     @Published private(set) var item: MediaItem?
     @Published private(set) var isCasting = false
+    /// What the engine read from the file when it opened it.
+    @Published private(set) var source: SourceProbe?
     @Published private(set) var failure: String?
     @Published private(set) var usesSimplerStream = false
     @Published private(set) var subtitleTrack: Int?
@@ -65,6 +67,7 @@ final class Player: ObservableObject {
     func open(_ item: MediaItem) {
         close()
         self.item = item
+        source = nil
         usesSimplerStream = prefersSimplerStream
         subtitleTrack = nil
         lastTime = 0
@@ -119,9 +122,10 @@ final class Player: ObservableObject {
         loading?.cancel()
         loading = Task { [weak self, engine] in
             do {
-                try await engine.load(url: item.url, startPosition: position, options: options)
+                let source = try await engine.load(url: item.url, startPosition: position, options: options)
                 guard !Task.isCancelled else { return }
                 self?.isOpening = false
+                if let source { self?.source = source }
                 self?.subtitleTrack = engine.activeSubtitleTrackIndex
                 if self?.isCasting == true { self?.updateTVSubtitles() }
             } catch is CancellationError {

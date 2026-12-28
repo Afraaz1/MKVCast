@@ -22,6 +22,8 @@ The source also lists [MangaOCR](https://github.com/Afraaz1/MangaOCR-iOS), so it
 2. The video opens in the player. Tap the AirPlay icon and choose your TV.
 3. Keep the app running while you watch, because the video goes through the phone. The phone and TV must be on the same Wi-Fi network.
 
+The player shows what the original file is, such as "MKV · 4K · HEVC". While casting it also shows whether the picture goes to the TV in its original quality or is re-encoded.
+
 If a TV turns the video down, the app tries again with a simpler stream, without Dolby Vision and without subtitles on the TV. You can also turn that on yourself in the player's menu. **Share log** in the same menu saves what happened between the phone and the TV.
 
 Copy-protected streams such as Netflix do not work.
