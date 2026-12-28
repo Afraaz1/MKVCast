@@ -14,7 +14,7 @@ permissions:
 jobs:
   ipa:
     name: Build IPA
-    runs-on: macos-26
+    runs-on: macos-26  # the Xcode 27 machines often have no room
     timeout-minutes: 60
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -41,6 +41,12 @@ jobs:
         with:
           path: build/packages
           key: packages-${{ hashFiles('project.yml') }}
+
+      - name: Get the Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies -project MKVCast.xcodeproj -scheme MKVCast \
+            -clonedSourcePackagesDirPath build/packages
+          python3 scripts/patch_engine.py build/packages/checkouts/AetherEngine
 
       - name: Build
         run: |
@@ -97,6 +103,12 @@ jobs:
         with:
           path: build/packages
           key: packages-${{ hashFiles('project.yml') }}
+      - name: Get the Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies -project MKVCast.xcodeproj -scheme MKVCast \
+            -clonedSourcePackagesDirPath build/packages
+          python3 scripts/patch_engine.py build/packages/checkouts/AetherEngine
+
       - name: Build for the simulator
         run: |
           set -o pipefail
