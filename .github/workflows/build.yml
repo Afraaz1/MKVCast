@@ -105,7 +105,7 @@ jobs:
           path: build/smoke
 
   release:
-    name: Release and update the Feather source
+    name: Release
     needs: [ipa, smoke]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -130,16 +130,9 @@ jobs:
           gh release create "v$VERSION" "build/MKVCast-$VERSION.ipa" \
             --target "$GITHUB_SHA" --title "MKVCast $VERSION" --notes-file build/notes.md
 
-      - name: Update the Feather source
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" > build/releases.json
-          mkdir -p build/pages
-          python3 scripts/make_source.py build/releases.json "$GITHUB_REPOSITORY" build/pages
-          cp site/icon.png build/pages/
-          touch build/pages/.nojekyll
-          cd build/pages
-          git init -q -b gh-pages
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "MKVCast $VERSION"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+  source:
+    name: Feather source
+    needs: release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/source.yml

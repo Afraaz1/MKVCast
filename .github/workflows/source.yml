@@ -1,0 +1,51 @@
+name: Update the Feather source
+
+# Lists this app and MangaOCR in one source. MangaOCR's part is copied from the list its own releases
+# publish, so nothing in that repository changes. The schedule picks up its new versions.
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+
+permissions:
+  contents: write
+
+concurrency: feather-source
+
+jobs:
+  update:
+    name: Update the list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Write the list
+        run: |
+          mkdir -p build/pages
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" > build/releases.json
+          # Fails here, and leaves the published list as it is, if MangaOCR's list cannot be read
+          curl -fsSL --retry 5 -o build/mangaocr.json \
+            https://github.com/Afraaz1/MangaOCR-iOS/releases/latest/download/apps.json
+          python3 scripts/make_source.py build/releases.json "$GITHUB_REPOSITORY" build/pages build/mangaocr.json
+          cp site/icon.png build/pages/
+          touch build/pages/.nojekyll
+
+      - name: Publish it if it changed
+        run: |
+          REMOTE="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          if git clone -q --depth 1 -b gh-pages "$REMOTE" build/live && diff -r -x .git build/pages build/live; then
+            echo "Nothing new"
+            exit 0
+          fi
+          cd build/pages
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Update the Feather source"
+          git push -qf "$REMOTE" gh-pages

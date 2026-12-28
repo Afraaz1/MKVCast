@@ -14,7 +14,7 @@ AirPlay does not accept MKV files. MKVCast repackages the video on the phone whi
 
 2. Open MKVCast in the source, download it, then sign and install it.
 
-Each new version appears in the same source a few minutes after its release. The IPA is also on the [releases page](https://github.com/Afraaz1/MKVCast/releases/latest). It is unsigned, so sign it with your own certificate. It needs iOS 17.4 or later.
+The source also lists [MangaOCR](https://github.com/Afraaz1/MangaOCR-iOS), so it can replace that app's own source. A new MKVCast version appears a few minutes after its release, and a new MangaOCR version within about an hour. The IPA is also on the [releases page](https://github.com/Afraaz1/MKVCast/releases/latest). It is unsigned, so sign it with your own certificate. It needs iOS 17.4 or later.
 
 ## Use
 
@@ -28,7 +28,7 @@ Copy-protected streams such as Netflix do not work.
 
 ## Build
 
-Every push to `main` runs `.github/workflows/build.yml` on GitHub's Mac runners. It builds the IPA, plays an MKV in the iOS Simulator, publishes a release, and updates the Feather source on the `gh-pages` branch. No Mac is needed.
+Every push to `main` runs `.github/workflows/build.yml` on GitHub's Mac runners. It builds the IPA, plays an MKV in the iOS Simulator, publishes a release, and updates the Feather source on the `gh-pages` branch (`source.yml`). No Mac is needed.
 
 To build on a Mac: `brew install xcodegen && xcodegen generate`, then open `MKVCast.xcodeproj` in Xcode 27.
 
