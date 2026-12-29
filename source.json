@@ -1,0 +1,149 @@
+{
+  "name": "MKVCast and MangaOCR",
+  "identifier": "io.github.afraaz1.mkvcast.source",
+  "subtitle": "Apps by Afraaz1",
+  "website": "https://github.com/Afraaz1/MKVCast",
+  "iconURL": "https://raw.githubusercontent.com/Afraaz1/MKVCast/gh-pages/icon.png",
+  "tintColor": "4F6BF6",
+  "apps": [
+    {
+      "name": "MKVCast",
+      "bundleIdentifier": "io.github.afraaz1.mkvcast",
+      "developerName": "Afraaz1",
+      "subtitle": "AirPlay MKV videos from the web",
+      "localizedDescription": "A browser that finds MKV and other videos on web pages and sends them to your TV with AirPlay. The video is repackaged on the phone, so formats AirPlay does not take by itself still play.",
+      "iconURL": "https://raw.githubusercontent.com/Afraaz1/MKVCast/gh-pages/icon.png",
+      "tintColor": "4F6BF6",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.111",
+          "buildVersion": "111",
+          "date": "2026-12-28T23:51:05Z",
+          "localizedDescription": "Build and publish without the simulator test\n\n\nBuilt from 84764fc56b84813f09c194f63229800ecee6c177",
+          "downloadURL": "https://github.com/Afraaz1/MKVCast/releases/download/v1.0.111/MKVCast-1.0.111.ipa",
+          "size": 12077347,
+          "minOSVersion": "17.4"
+        },
+        {
+          "version": "1.0.108",
+          "buildVersion": "108",
+          "date": "2026-12-28T23:29:26Z",
+          "localizedDescription": "Keep the player's buttons when a video ends, and show the site's name clearly\n\n\nBuilt from 513161ac1fb14a2ca30a1f829c59f48600f1b53f",
+          "downloadURL": "https://github.com/Afraaz1/MKVCast/releases/download/v1.0.108/MKVCast-1.0.108.ipa",
+          "size": 12062994,
+          "minOSVersion": "17.4"
+        }
+      ],
+      "appPermissions": {},
+      "version": "1.0.111",
+      "versionDate": "2026-12-28T23:51:05Z",
+      "versionDescription": "Build and publish without the simulator test\n\n\nBuilt from 84764fc56b84813f09c194f63229800ecee6c177",
+      "downloadURL": "https://github.com/Afraaz1/MKVCast/releases/download/v1.0.111/MKVCast-1.0.111.ipa",
+      "size": 12077347
+    },
+    {
+      "name": "MangaOCR",
+      "bundleIdentifier": "com.mangaocr.app",
+      "developerName": "Afraaz1",
+      "subtitle": "Reads and translates manga, webtoons and manhua inside Safari.",
+      "localizedDescription": "Reads and translates manga, webtoons and manhua inside Safari.",
+      "iconURL": "https://raw.githubusercontent.com/Afraaz1/MangaOCR-iOS/main/MangaOCR/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "versions": [
+        {
+          "version": "1.62",
+          "date": "2026-12-29T20:23:17Z",
+          "localizedDescription": "Catch short bold exclamations (HM?, TSK.), keep single-kanji and dark single-char bubbles, stop outer text from overlapping speech bubbles or spilling past panel borders, and keep short sounds upright.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.62/MangaOCR-1.62.ipa",
+          "size": 109033835,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.61",
+          "date": "2026-12-29T17:14:26Z",
+          "localizedDescription": "Keep symmetric speech bubbles centered, stop wide outlined/SFX text from overlapping neighbouring bubbles, and detect giant single-character bubbles and large white-outlined lettering over artwork.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.61/MangaOCR-1.61.ipa",
+          "size": 109033553,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.59",
+          "date": "2026-12-29T15:37:23Z",
+          "localizedDescription": "Text in speech bubbles always reads across. Large bubbles are recognised at every page size. Wiped letters on soft shading fade smoothly instead of leaving a grey smudge.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.59/MangaOCR-1.59.ipa",
+          "size": 109029310,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.58",
+          "date": "2026-12-29T13:03:01Z",
+          "localizedDescription": "Four-panel manga: joined bubbles are split, English follows the Japanese down the page, missed bubbles are found, no repeated words and fewer grey boxes.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.58/MangaOCR-1.58.ipa",
+          "size": 109017609,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.57",
+          "date": "2026-12-28T22:40:55Z",
+          "localizedDescription": "Korean page fixes: missed bubbles found, whole lines covered, bubbles cut between two pictures joined, English centred, no more grey patch in coloured bubbles.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.57/MangaOCR-1.57.ipa",
+          "size": 108991503,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.56",
+          "date": "2026-12-28T21:15:14Z",
+          "localizedDescription": "The app and Safari now share your keys and settings by themselves. Faces are no longer covered as if they were speech bubbles. Slanted and large text looks more like the original, and sentences outside bubbles stay whole.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.56/MangaOCR-1.56.ipa",
+          "size": 108972492,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.55",
+          "date": "2026-12-28T20:16:42Z",
+          "localizedDescription": "New extra switch \"Text outside bubbles\" for the options that read on the phone: catches sound effects and coloured lettering over artwork. It starts off. Korean is read better. Pages no longer go blank when a dark mode extension is on. Saver mistakes artwork for text less often.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.55/MangaOCR-1.55.ipa",
+          "size": 108930628,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.54",
+          "date": "2026-12-28T17:46:10Z",
+          "localizedDescription": "Fixes pages where MangaOCR was on but nothing happened (such as raw1001). Reads Chinese on the phone. The Gemini key menu has an experimental Both choice, and a stuck or busy unpaid key moves on sooner.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.54/MangaOCR-1.54.ipa",
+          "size": 104769656,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.53",
+          "date": "2026-12-28T15:08:58Z",
+          "localizedDescription": "Save a paid and an unpaid Gemini key and switch between them with the Key menu. Only the paid key counts against your credits. When the unpaid key reaches its limit, pages use Free.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.53/MangaOCR-1.53.ipa",
+          "size": 86201172,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.52",
+          "date": "2026-12-28T14:59:17Z",
+          "localizedDescription": "Simpler menu: the Gemini / Free switch shows three ways to translate at a time, each explained under it. Less thinking is gone; anyone using it moves to Saver. Includes everything in 1.51.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.52/MangaOCR-1.52.ipa",
+          "size": 86194132,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.51",
+          "date": "2026-12-28T14:58:05Z",
+          "localizedDescription": "Cheaper Gemini pages. Also everything from 1.5 (101): better Korean reading, text in any colour on any colour, and chapter stacking fixes.",
+          "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.51/MangaOCR-1.51.ipa",
+          "size": 86191929,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "version": "1.62",
+      "versionDate": "2026-12-29T20:23:17Z",
+      "size": 109033835,
+      "downloadURL": "https://github.com/Afraaz1/MangaOCR-iOS/releases/download/v1.62/MangaOCR-1.62.ipa"
+    }
+  ],
+  "news": []
+}
